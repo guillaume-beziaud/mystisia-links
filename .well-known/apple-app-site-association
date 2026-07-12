@@ -4,10 +4,15 @@
       {
         "appIDs": ["TON_TEAM_ID.com.mystisia.mystisia"],
         "components": [
-          {
-            "/": "/start",
-            "comment": "Ouvre l'app Mystisia via NFC"
-          }
+          { "/": "/mystisia", "comment": "Ouvre l'app Mystisia" },
+          { "/": "/mystisia/*", "comment": "Ouvre l'app Mystisia (sous-chemins)" }
+        ]
+      },
+      {
+        "appIDs": ["TON_TEAM_ID.com.mystisia.worldsofmystisia"],
+        "components": [
+          { "/": "/worlds", "comment": "Ouvre l'app Worlds of Mystisia" },
+          { "/": "/worlds/*", "comment": "Ouvre l'app Worlds of Mystisia (sous-chemins)" }
         ]
       }
     ]
