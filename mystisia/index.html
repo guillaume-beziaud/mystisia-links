@@ -4,16 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mystisia</title>
-  <!-- Si l'app Mystisia est installee, iOS/Android l'ouvrent directement.
-       Sinon, cette page s'affiche : adapte l'URL vers ta page ou le store. -->
-  <meta http-equiv="refresh" content="0; url=https://mystisia.fr">
   <style>
-    body { font-family: -apple-system, system-ui, sans-serif; text-align: center; padding: 3rem 1.5rem; }
-    a { color: #6b3fa0; }
+    body { font-family: -apple-system, system-ui, sans-serif; text-align: center; padding: 3rem 1.5rem; background: #faf8ff; color: #2a2340; }
+    h1 { font-size: 1.5rem; }
+    .btn { display: inline-block; margin: .5rem; padding: .9rem 1.6rem; border-radius: 12px; background: #6b3fa0; color: #fff; text-decoration: none; font-weight: 600; }
+    .hint { color: #6b6480; font-size: .95rem; }
   </style>
+  <script>
+    // Si l'app est installee, l'OS ouvre l'app AVANT cette page (Universal / App Links).
+    // Cette page ne sert donc que de repli : on route vers le bon store.
+    (function () {
+      var appStore = "https://apps.apple.com/app/id6780362667";
+      var playStore = "https://play.google.com/store/apps/details?id=com.mystisia.mystisia";
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        location.replace(appStore);
+      } else if (/Android/i.test(ua)) {
+        location.replace(playStore);
+      }
+      // Autre (ordinateur...) : on laisse la page avec les deux boutons.
+    })();
+  </script>
 </head>
 <body>
-  <p>Redirection vers Mystisia&hellip;</p>
-  <p>Si rien ne se passe, <a href="https://mystisia.fr">cliquez ici</a>.</p>
+  <h1>Mystisia</h1>
+  <p class="hint">Ouvrez cette page depuis votre mobile pour installer l'application.</p>
+  <p>
+    <a class="btn" href="https://apps.apple.com/app/id6780362667">App Store (iOS)</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.mystisia.mystisia">Google Play (Android)</a>
+  </p>
 </body>
 </html>
