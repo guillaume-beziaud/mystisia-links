@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TON_TEAM_ID.com.mystisia.mystisia"],
+        "components": [
+          {
+            "/": "/start",
+            "comment": "Ouvre l'app Mystisia via NFC"
+          }
+        ]
+      }
+    ]
+  }
+}
