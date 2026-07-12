@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.mystisia.mystisia",
-      "sha256_cert_fingerprints": ["FINGERPRINT_MYSTISIA"]
+      "sha256_cert_fingerprints": ["81:07:16:2E:66:BA:8B:46:0B:90:63:1F:D8:36:02:FB:6D:62:D9:D2:11:1D:1B:95:D3:2E:BE:9A:B2:6A:7D:74"]
     }
   },
   {
@@ -12,7 +12,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.mystisia.worldsofmystisia",
-      "sha256_cert_fingerprints": ["FINGERPRINT_WORLDS"]
+      "sha256_cert_fingerprints": ["9C:68:3D:FE:B0:D3:A7:E0:40:FD:19:2D:6A:65:F0:9F:A3:DF:BB:E6:1C:A9:6A:45:15:F8:E5:41:8D:1D:CA:5A"]
     }
   }
 ]
