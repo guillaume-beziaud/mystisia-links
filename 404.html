@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mystisia</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; text-align: center; padding: 3rem 1.5rem; background: #faf8ff; color: #2a2340; }
+    .btn { display: inline-block; margin: .5rem; padding: .9rem 1.6rem; border-radius: 12px; background: #6b3fa0; color: #fff; text-decoration: none; font-weight: 600; }
+    .hint { color: #6b6480; font-size: .95rem; }
+  </style>
+  <script>
+    // Filet de securite : rattrape tout chemin inconnu (casse, typo, ancien tag).
+    // On tente de rerouter vers la bonne app d'apres le chemin, sinon vers le site.
+    (function () {
+      var path = (location.pathname || "").toLowerCase();
+      if (path.indexOf("world") !== -1) {
+        location.replace("/worlds/");
+      } else if (path.indexOf("mystisia") !== -1) {
+        location.replace("/mystisia/");
+      } else {
+        location.replace("https://mystisia.fr");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p class="hint">Redirection en cours&hellip;</p>
+  <p><a class="btn" href="https://mystisia.fr">Aller sur mystisia.fr</a></p>
+</body>
+</html>
