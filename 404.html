@@ -10,16 +10,43 @@
     .hint { color: #6b6480; font-size: .95rem; }
   </style>
   <script>
-    // Filet de securite : rattrape tout chemin inconnu (casse, typo, ancien tag).
-    // On tente de rerouter vers la bonne app d'apres le chemin, sinon vers le site.
+    // Filet de securite : rattrape tout chemin inconnu SOUS /mystisia/ ou
+    // /worlds/ (un bookingId, une carte d'Oracle, une casse ou un tag qui
+    // change) — les Universal/App Links ne couvrent que le prefixe, pas
+    // chaque sous-chemin genere par le serveur.
+    //
+    // ⚠️ Sur mobile, on route DIRECTEMENT vers le bon store au lieu de
+    // rebondir d'abord sur /mystisia/ ou /worlds/ (qui referaient le meme
+    // choix une seconde fois) : constate le 2026-09-12, un retour de
+    // paiement SumUp dont l'App Link n'etait pas verifie (build de debug,
+    // signature differente de assetlinks.json) traversait ce 404 puis
+    // /mystisia/ avant d'atteindre le Play Store — deux sauts pour un seul
+    // choix. Sur un appareil ou l'app EST installee et l'App Link verifie,
+    // l'OS intercepte le lien avant meme que cette page ne soit demandee :
+    // rien de tout cela ne s'execute pour ces visiteurs-la.
     (function () {
       var path = (location.pathname || "").toLowerCase();
-      if (path.indexOf("world") !== -1) {
-        location.replace("/worlds/");
-      } else if (path.indexOf("mystisia") !== -1) {
-        location.replace("/mystisia/");
-      } else {
+      var estWorlds = path.indexOf("world") !== -1;
+      var estMystisia = !estWorlds && path.indexOf("mystisia") !== -1;
+      if (!estWorlds && !estMystisia) {
         location.replace("https://mystisia.fr");
+        return;
+      }
+      var appStore = estWorlds
+        ? "https://apps.apple.com/app/id6780834164"
+        : "https://apps.apple.com/app/id6780362667";
+      var playStore = estWorlds
+        ? "https://play.google.com/store/apps/details?id=com.mystisia.worldsofmystisia"
+        : "https://play.google.com/store/apps/details?id=com.mystisia.mystisia";
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        location.replace(appStore);
+      } else if (/Android/i.test(ua)) {
+        location.replace(playStore);
+      } else {
+        // Ordinateur : la page dediee affiche les deux boutons plutot que
+        // de deviner.
+        location.replace(estWorlds ? "/worlds/" : "/mystisia/");
       }
     })();
   </script>
