@@ -3,35 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160b31">
   <title>Worlds of Mystisia</title>
   <style>
-    body { font-family: -apple-system, system-ui, sans-serif; text-align: center; padding: 3rem 1.5rem; background: #faf8ff; color: #2a2340; }
-    h1 { font-size: 1.5rem; }
-    .btn { display: inline-block; margin: .5rem; padding: .9rem 1.6rem; border-radius: 12px; background: #6b3fa0; color: #fff; text-decoration: none; font-weight: 600; }
-    .hint { color: #6b6480; font-size: .95rem; }
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; overflow: hidden; padding: 24px; background: #160b31; color: #fff; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .aurora { position: fixed; inset: 0; overflow: hidden; z-index: -1; background: radial-gradient(circle at 50% 0%, #3b1764 0, #160b31 52%, #0b0719 100%); }
+    .orb { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(3px); opacity: .72; animation: drift 15s ease-in-out infinite alternate; }
+    .orb--violet { top: -27vmax; left: -15vmax; background: radial-gradient(circle, #b77aff 0, #7138c4 35%, transparent 70%); }
+    .orb--pink { right: -24vmax; bottom: -25vmax; background: radial-gradient(circle, #ff75ba 0, #873eac 37%, transparent 69%); animation-delay: -8s; }
+    .orb--cyan { width: 28vmax; height: 28vmax; top: 36%; left: 56%; background: radial-gradient(circle, #55d7eb 0, #2675bb 35%, transparent 70%); animation-duration: 18s; animation-delay: -3s; }
+    main { width: min(100%, 460px); padding: clamp(32px, 8vw, 52px); text-align: center; border: 1px solid rgba(255,255,255,.28); border-radius: 32px; background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 28px 80px rgba(7, 2, 20, .45); backdrop-filter: blur(24px) saturate(145%); -webkit-backdrop-filter: blur(24px) saturate(145%); }
+    .mark { display: grid; place-items: center; width: 74px; height: 74px; margin: 0 auto 24px; overflow: hidden; border: 1px solid rgba(255,255,255,.4); border-radius: 24px; background: rgba(255,255,255,.15); box-shadow: inset 0 1px 1px rgba(255,255,255,.45), 0 10px 25px rgba(8,2,28,.25); }
+    .mark img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.55); filter: drop-shadow(0 3px 5px rgba(0,0,0,.25)); }
+    .eyebrow { margin: 0 0 10px; color: #eadbff; font-size: .72rem; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2rem, 8vw, 3rem); line-height: 1; letter-spacing: -.055em; text-wrap: balance; }
+    .hint { max-width: 315px; margin: 20px auto 30px; color: rgba(255,255,255,.78); font-size: 1rem; line-height: 1.55; }
+    .stores { display: grid; gap: 12px; }
+    .btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 58px; padding: 14px 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.38); border-radius: 18px; color: #fff; text-decoration: none; font-size: 1rem; font-weight: 700; letter-spacing: -.015em; background: rgba(255,255,255,.14); box-shadow: inset 0 1px 1px rgba(255,255,255,.42), 0 8px 18px rgba(10,2,28,.19); transition: transform .22s ease, background .22s ease, box-shadow .22s ease; }
+    .btn::before { content: ""; position: absolute; inset: 0 46% 48% 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255,255,255,.34), transparent); pointer-events: none; }
+    .btn:hover { transform: translateY(-3px) scale(1.012); background: rgba(255,255,255,.23); box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 16px 28px rgba(10,2,28,.3); }
+    .btn:active { transform: scale(.98); }
+    .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .btn svg { position: relative; width: 22px; height: 22px; fill: currentColor; }
+    .fine-print { margin: 24px 0 0; color: rgba(255,255,255,.6); font-size: .78rem; }
+    @keyframes drift { to { transform: translate(6vmax, 5vmax) scale(1.15); } }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } .btn { transition: none; } }
   </style>
   <script>
-    // Si l'app est installee, l'OS ouvre l'app AVANT cette page (Universal / App Links).
-    // Cette page ne sert donc que de repli : on route vers le bon store.
+    // Si l'app est installée, l'OS ouvre l'app avant cette page (Universal / App Links).
+    // Cette page sert de repli : elle route vers le bon store.
     (function () {
       var appStore = "https://apps.apple.com/app/id6780834164";
       var playStore = "https://play.google.com/store/apps/details?id=com.mystisia.worldsofmystisia";
       var ua = navigator.userAgent || "";
-      if (/iPhone|iPad|iPod/i.test(ua)) {
-        location.replace(appStore);
-      } else if (/Android/i.test(ua)) {
-        location.replace(playStore);
-      }
-      // Autre (ordinateur...) : on laisse la page avec les deux boutons.
+      if (/iPhone|iPad|iPod/i.test(ua)) location.replace(appStore);
+      else if (/Android/i.test(ua)) location.replace(playStore);
     })();
   </script>
 </head>
 <body>
-  <h1>Worlds of Mystisia</h1>
-  <p class="hint">Ouvrez cette page depuis votre mobile pour installer l'application.</p>
-  <p>
-    <a class="btn" href="https://apps.apple.com/app/id6780834164">App Store (iOS)</a>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.mystisia.worldsofmystisia">Google Play (Android)</a>
-  </p>
+  <div class="aurora" aria-hidden="true"><div class="orb orb--violet"></div><div class="orb orb--pink"></div><div class="orb orb--cyan"></div></div>
+  <main>
+    <div class="mark"><img src="icon_512.png" alt="Logo Worlds of Mystisia"></div>
+    <p class="eyebrow">Une aventure Mystisia</p>
+    <h1>Worlds of Mystisia</h1>
+    <p class="hint">Poursuivez votre aventure dans les mondes de Mystisia. Téléchargez l’application pour commencer.</p>
+    <div class="stores">
+      <a class="btn" href="https://apps.apple.com/app/id6780834164" aria-label="Télécharger Worlds of Mystisia sur l’App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.1 12.5c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.8 0-1.9-.9-3.1-.9-1.6 0-3.1.9-3.9 2.3-1.7 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2-.1 1.6-.7 3.1-.7 1.4 0 1.8.7 3.1.7 1.3 0 2.1-1.1 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.6-3.5Zm-2.3-6.8c.7-.9 1.2-2.1 1.1-3.4-1.1.1-2.4.7-3.1 1.6-.6.7-1.2 1.9-1.1 3.2 1.2.1 2.4-.6 3.1-1.4Z"/></svg>App Store</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.mystisia.worldsofmystisia" aria-label="Télécharger Worlds of Mystisia sur Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 2.8c-.3.3-.5.8-.5 1.5v15.4c0 .7.2 1.2.5 1.5l.1.1L12.6 12v-.2L4 2.7l-.1.1Zm11.6 10.1-2.8-2.8v-.2l3-1.7 3.6 2.1c1 .6 1 1.6 0 2.2l-3.8 2.2-2.8-1.8-.2-.2Zm-3.1 0L4 21.3c.4.4 1 .4 1.7 0l9.9-5.7-3.2-2.7Zm0-1.8 3.2-2.7L5.7 2.7C5 .2 4.4.3 4 0l8.4 9.5Z"/></svg>Google Play</a>
+    </div>
+    <p class="fine-print">Disponible sur iPhone, iPad et Android</p>
+  </main>
 </body>
 </html>
